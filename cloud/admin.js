@@ -295,7 +295,7 @@
           invite.addEventListener('click', async () => {
             try {
               await navigator.clipboard.writeText(url.href);
-              roomMessage('Invitación copiada. El destinatario necesitará acceso autorizado a Vercel Preview.', 'success');
+              roomMessage('Invitación copiada. Compártela con quienes vayan a jugar.', 'success');
             } catch {
               window.prompt('Copia esta invitación:', url.href);
             }
@@ -512,7 +512,7 @@
       if (!$('room-qr-dialog').open) return;
       roomQrObjectUrl = URL.createObjectURL(blob);
       $('room-qr-image').src = roomQrObjectUrl;
-      message($('room-qr-status'), 'QR preparado. Comprueba que los móviles tienen acceso a Vercel Preview.', 'success');
+      message($('room-qr-status'), 'QR preparado. Proyéctalo para que entren los jugadores.', 'success');
       await updatePlayers();
     } catch {
       message($('room-qr-status'), 'No se pudo generar el QR. Prueba a copiar la invitación.', 'error');
@@ -654,7 +654,7 @@
   }, 2000);
 
   async function openRoom(room) {
-    if (!window.confirm('¿Habilitar la entrada de invitados a esta sala? Sigue siendo una prueba protegida por Vercel.')) return;
+    if (!window.confirm('¿Habilitar la entrada de invitados a esta sala? Quienes tengan la invitación podrán entrar.')) return;
     if (!(await refreshAccess())) {
       closeSession(); message(status, 'La sesión ha caducado.', 'error'); return;
     }

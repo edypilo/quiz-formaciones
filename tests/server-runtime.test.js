@@ -74,8 +74,24 @@ test('modo cloud: disponible el health-check pero bloqueadas las rutas privadas'
     assert.equal(landing.headers.get('x-robots-tag'), 'noindex, nofollow');
     const cloudAdmin = await fetch(`${base}/cloud-admin`);
     assert.equal(cloudAdmin.status, 200);
-    assert.match(await cloudAdmin.text(), /Gestiona tus cuestionarios/);
+    const cloudAdminHtml = await cloudAdmin.text();
+    assert.match(cloudAdminHtml, /Gestiona tus cuestionarios/);
+    assert.match(cloudAdminHtml, /href="\/cloud-brand\/identity\.css"/);
+    assert.match(cloudAdminHtml, /src="\/cloud-brand\/logo-dark\.svg"/);
+    for (const [file, type] of [
+      ['identity.css', 'text/css'],
+      ['logo-dark.svg', 'image/svg+xml'],
+      ['logo-light.svg', 'image/svg+xml'],
+      ['icon.svg', 'image/svg+xml'],
+      ['manrope.ttf', 'font/ttf'],
+    ]) {
+      const asset = await fetch(`${base}/cloud-brand/${file}`);
+      assert.equal(asset.status, 200, file);
+      assert.equal(asset.headers.get('content-type').split(';')[0], type, file);
+      assert.ok((await asset.arrayBuffer()).byteLength > 0, file);
+    }
     const csp = cloudAdmin.headers.get('content-security-policy');
+    assert.match(csp, /font-src 'self'/);
     assert.match(csp, /img-src 'self' blob:/);
     assert.match(csp, /media-src 'self' blob:/);
     assert.match(csp, /wss:\/\/\*\.supabase\.co/);

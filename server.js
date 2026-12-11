@@ -66,11 +66,16 @@ if (IS_CLOUD) {
       'X-Content-Type-Options': 'nosniff',
       'X-Robots-Tag': 'noindex, nofollow',
       'Content-Security-Policy': type === 'html'
-        ? `default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' blob:${guestMediaOrigin}; media-src 'self' blob:${guestMediaOrigin}; frame-src https://www.youtube-nocookie.com; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'`
+        ? `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' blob:${guestMediaOrigin}; media-src 'self' blob:${guestMediaOrigin}; frame-src https://www.youtube-nocookie.com; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'`
         : "default-src 'none'",
     });
     return res.type(type).sendFile(path.join(__dirname, 'cloud', name));
   };
+  app.get('/cloud-brand/identity.css', sendCloudFile('brand/identity.css', 'css'));
+  app.get('/cloud-brand/logo-dark.svg', sendCloudFile('brand/logo-dark.svg', 'image/svg+xml'));
+  app.get('/cloud-brand/logo-light.svg', sendCloudFile('brand/logo-light.svg', 'image/svg+xml'));
+  app.get('/cloud-brand/icon.svg', sendCloudFile('brand/icon.svg', 'image/svg+xml'));
+  app.get('/cloud-brand/manrope.ttf', sendCloudFile('brand/manrope.ttf', 'font/ttf'));
   app.get('/cloud-admin', sendCloudFile('admin.html', 'html'));
   app.get('/cloud-admin.js', sendCloudFile('admin.js', 'js'));
   app.get('/join', sendCloudFile('join.html', 'html'));

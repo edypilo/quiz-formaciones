@@ -86,8 +86,7 @@ const Sound = (() => {
 // Lluvia de confeti en un lienzo sobre toda la página.
 function confetti({ duration = 4000, count = 220, colors } = {}) {
   if (reducedMotion()) return;
-  const palette = colors || ['#E21B3C', '#1368CE', '#D89E00', '#26890C', '#FFFFFF',
-    getComputedStyle(document.documentElement).getPropertyValue('--secondary').trim() || '#00A8A8'];
+  const palette = colors || ['#00E8FF', '#E8FF00', '#1F8CFF', '#FFFFFF', '#FF4D6D'];
   const canvas = document.createElement('canvas');
   canvas.className = 'confetti';
   // Un <dialog> modal se dibuja en la capa superior del navegador.

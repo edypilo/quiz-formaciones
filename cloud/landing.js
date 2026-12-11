@@ -39,23 +39,29 @@ const HTML = `<!doctype html>
 
 const PREVIEW_HTML = HTML
   .replace('<title>Quiz Formaciones · Preparación de la nube</title>', '<title>Quizzz! · Vista previa</title>')
-  .replace('<div class="brand">QUIZ FORMACIONES</div>', '<div class="brand">Quizzz!</div>')
+  .replace('</style>', '</style>\n<link rel="icon" type="image/svg+xml" href="/cloud-brand/icon.svg">\n<link rel="stylesheet" href="/cloud-brand/identity.css">')
+  .replace('<body>', '<body class="quizzz-landing">')
+  .replace('<div class="brand">QUIZ FORMACIONES</div>', '<img class="quizzz-lockup" src="/cloud-brand/logo-light.svg" alt="Quizzz!" width="310" height="103">')
   .replace('Versión cloud en preparación', 'Vista previa')
   .replace('<h1>El servidor responde. La aplicación aún no está publicada.</h1>', '<h1>Prepara una partida en Quizzz!</h1>')
   .replace('<p>Esta dirección sirve para comprobar el despliegue de la aplicación.</p>',
-    '<p><a href="/cloud-admin">Abrir el panel del anfitrión</a></p>' +
+    '<p>Aprender participando</p>' +
+    '<p><a class="quizzz-cta" href="/cloud-admin">Abrir el panel del anfitrión</a></p>' +
     '<p>Para jugar, escanea el QR o abre el enlace que te envíe el anfitrión.</p>');
 
 function cloudLanding(_req, res) {
+  const isPreview = process.env.VERCEL_ENV === 'preview';
   res.set({
     'Cache-Control': 'no-store',
-    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+    'Content-Security-Policy': isPreview
+      ? "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+      : "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
     'Referrer-Policy': 'no-referrer',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, nofollow',
   });
-  res.status(200).type('html').send(process.env.VERCEL_ENV === 'preview' ? PREVIEW_HTML : HTML);
+  res.status(200).type('html').send(isPreview ? PREVIEW_HTML : HTML);
 }
 
 
