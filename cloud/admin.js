@@ -107,7 +107,7 @@
         prepare.className = 'minor';
         prepare.type = 'button';
         prepare.textContent = 'Preparar sala';
-        prepare.title = 'Genera un PIN privado para esta prueba; todavía no admite jugadores';
+        prepare.title = 'Crea una sala privada. Después podrás habilitar a los invitados.';
         prepare.addEventListener('click', () => createRoom(record));
         actions.append(edit, duplicate, remove, prepare);
         li.append(content, actions);
@@ -441,7 +441,7 @@
       }
       await refreshRooms();
       roomMessage('Sala creada con PIN ' + result.pin +
-        '. Es solo una prueba privada; los jugadores todavía no pueden entrar.', 'success');
+        '. Pulsa «Habilitar invitados» para abrir el acceso por enlace o QR.', 'success');
     } catch {
       roomMessage('Error de conexión al crear la sala.', 'error');
     }
