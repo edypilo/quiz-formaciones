@@ -60,6 +60,10 @@
   background: var(--quizzz-dark-gradient);
 }
 
+.quizzz-join {
+  display: flow-root;
+}
+
 .quizzz-join main {
   margin: clamp(0px, 4vh, 42px) auto;
 }
