@@ -95,7 +95,7 @@
   </div><span class="pill">PREVIEW · ADMINISTRACIÓN</span></header>
   <main>
     <div class="intro"><h1>Gestiona tus cuestionarios</h1>
-      <p>Acceso privado para formadores. Las partidas online y el editor todavía están en desarrollo.</p></div>
+      <p>Crea cuestionarios y dirige partidas de prueba.</p></div>
     <section id="login-section" class="card" aria-labelledby="login-heading">
       <h2 id="login-heading">Iniciar sesión</h2>
       <p class="hint">Utiliza el usuario que ya has creado en Supabase Auth. No se admiten registros públicos.</p>
@@ -113,7 +113,7 @@
         <button id="sign-out" type="button" class="minor">Cerrar sesión</button></div>
       <div id="quiz-editor" class="card project-form" hidden>
         <div class="actions"><h3 id="quiz-editor-heading" style="margin:0;flex:1">Nuevo cuestionario</h3><button class="minor" type="button" id="quiz-cancel">Cerrar editor</button></div>
-        <p class="hint">Guarda borradores aunque haya preguntas incompletas. Puedes añadir imágenes, vídeos cortos y YouTube. Las partidas estarán disponibles en próximas fases.</p>
+        <p class="hint">Puedes guardar un borrador con preguntas incompletas y añadir imágenes, vídeos cortos o enlaces de YouTube. Completa las preguntas antes de iniciar la partida.</p>
         <div class="actions"><button type="button" id="quiz-import" class="minor">Importar Excel / Word</button>
           <button type="button" id="quiz-export-xlsx" class="minor">Exportar Excel</button>
           <button type="button" id="quiz-export-docx" class="minor">Exportar Word</button></div>
@@ -259,6 +259,6 @@
       </div>
       <p id="dashboard-status" class="status" role="status" aria-live="polite"></p>
     </section>
-    <p class="footer">Las salas son todavía privadas y solo permiten preparar y cerrar una sesión. La versión de prueba permite iniciar preguntas y recoger respuestas de opción única; no está lista para sesiones públicas. Versión de prueba: gestión de proyectos y borradores de cuestionarios. Por seguridad, la sesión se mantiene en memoria y se cierra al actualizar la página. El acceso a la aplicación sigue protegido por Vercel Authentication.</p>
+    <p class="footer">Cada dispositivo necesita acceso autorizado a la vista previa de Vercel. Si actualizas este panel, tendrás que iniciar sesión de nuevo.</p>
   </main>
 </body></html>
