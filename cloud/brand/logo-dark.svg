@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 103" role="img" aria-labelledby="title">
+  <title id="title">Quizzz!!!</title>
+  <g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="40" cy="40" r="26"/>
+    <path d="m49 52 18 18M84 33v18q0 12 11 12 12 0 12-13V33m0 22v8m20-30v30"/>
+  </g>
+  <circle cx="127" cy="21" r="5.5" fill="#FFFFFF"/>
+  <g fill="none" stroke="#00E8FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M145 35h23l-23 27h25m13-27h22l-22 27h24m12-27h21l-21 27h23"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="m258 24-2 23m18-27-1 26m18-24v25M26 88q89-17 179-10 38 3 71-2M257 62h.1m17 0h.1m17 0h.1" stroke="#E8FF00" stroke-width="7"/>
+  </g>
+</svg>

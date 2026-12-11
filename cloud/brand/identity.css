@@ -1,0 +1,170 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/cloud-brand/manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --quizzz-navy: #071e3a;
+  --quizzz-white: #ffffff;
+  --quizzz-cyan: #00e8ff;
+  --quizzz-lime: #e8ff00;
+  --quizzz-surface: #eaf1f6;
+  --quizzz-blue: #1f8cff;
+  --quizzz-ink: #111827;
+  --quizzz-muted: #405673;
+  --quizzz-line: #d3e2ec;
+  --quizzz-link: #0059ad;
+  --quizzz-type: Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --quizzz-dark-gradient: radial-gradient(ellipse at 87% 0%, #0c4561 0%, transparent 58%), var(--quizzz-navy);
+  font-family: var(--quizzz-type);
+  color: var(--quizzz-ink);
+  color-scheme: light;
+}
+
+.quizzz-lockup {
+  display: block;
+  width: clamp(146px, 18vw, 194px);
+  height: auto;
+}
+
+.quizzz-lockup--compact {
+  width: clamp(126px, 17vw, 158px);
+}
+
+.quizzz-admin {
+  background: linear-gradient(150deg, #f8fbfd, var(--quizzz-surface));
+}
+
+.quizzz-admin > header {
+  max-width: none;
+  padding: 14px max(20px, calc((100% - 1080px) / 2));
+}
+
+.quizzz-admin > header,
+.quizzz-presenter > header {
+  background: var(--quizzz-navy);
+  border-bottom: 2px solid var(--quizzz-cyan);
+  color: var(--quizzz-white);
+}
+
+.quizzz-admin .pill {
+  background: var(--quizzz-lime);
+  color: var(--quizzz-navy);
+}
+
+.quizzz-join,
+.quizzz-landing {
+  background: var(--quizzz-dark-gradient);
+}
+
+.quizzz-join {
+  display: flow-root;
+}
+
+.quizzz-join main {
+  margin: clamp(0px, 4vh, 42px) auto;
+}
+
+.quizzz-join .quizzz-lockup {
+  margin: 0 0 20px;
+}
+
+.quizzz-join main > .hint,
+.quizzz-presenter > header .muted {
+  color: #c6e8f4;
+}
+
+.quizzz-presenter {
+  background: linear-gradient(155deg, #f9fcff, var(--quizzz-surface));
+}
+
+.quizzz-landing .quizzz-lockup {
+  margin-bottom: 12px;
+}
+
+.quizzz-landing .stage,
+.quizzz-presenter .person,
+.quizzz-join .random-name {
+  background: var(--quizzz-surface);
+  border: 1px solid var(--quizzz-line);
+  color: var(--quizzz-navy);
+}
+
+.quizzz-admin :is(.card, .list-card),
+.quizzz-join .card,
+.quizzz-presenter :is(.surface, .question, .rank-row),
+.quizzz-landing main {
+  border-color: var(--quizzz-line);
+}
+
+.quizzz-admin .hint,
+.quizzz-join .card .hint,
+.quizzz-presenter main .muted { color: var(--quizzz-muted); }
+
+.quizzz-admin button:not(.minor, .media-zoom, .question-card),
+.quizzz-join :is(#join-button, #guest-multiple-submit),
+.quizzz-presenter button:not(#fullscreen),
+.quizzz-landing .quizzz-cta {
+  background: var(--quizzz-lime);
+  color: var(--quizzz-ink);
+  font-weight: 800;
+}
+
+.quizzz-admin button:not(.minor, .media-zoom, .question-card):hover:not(:disabled),
+.quizzz-join :is(#join-button, #guest-multiple-submit):hover:not(:disabled),
+.quizzz-presenter button:not(#fullscreen):hover:not(:disabled),
+.quizzz-landing .quizzz-cta:hover {
+  background: #d7ed00;
+}
+
+.quizzz-admin .minor,
+.quizzz-join #shuffle-name,
+.quizzz-presenter #fullscreen {
+  background: var(--quizzz-white);
+  border: 1px solid var(--quizzz-line);
+  color: var(--quizzz-navy);
+}
+
+.quizzz-join #shuffle-name { background: var(--quizzz-cyan); }
+
+.quizzz-landing .quizzz-cta {
+  display: inline-block;
+  padding: 12px 17px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.quizzz-landing a:not(.quizzz-cta) { color: var(--quizzz-link); }
+
+:where(.quizzz-admin, .quizzz-join, .quizzz-landing, .quizzz-presenter)
+  :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--quizzz-blue);
+  outline-offset: 3px;
+}
+
+:is(.quizzz-join .guest-choices button, .quizzz-presenter .answer, .quizzz-presenter .bar) {
+  background: var(--quizzz-answer, var(--quizzz-surface));
+  color: var(--quizzz-ink);
+}
+
+.quizzz-join .guest-choices button:hover:not(:disabled) {
+  background: var(--quizzz-answer, var(--quizzz-surface));
+  box-shadow: inset 0 0 0 3px var(--quizzz-navy);
+}
+
+.c0 { --quizzz-answer: #ff4d6d; }
+.c1 { --quizzz-answer: #2f80ed; }
+.c2 { --quizzz-answer: #f2c94c; }
+.c3 { --quizzz-answer: #27ae60; }
+
+.quizzz-admin #game-presentation-dialog {
+  background: linear-gradient(145deg, var(--quizzz-white), var(--quizzz-surface));
+}
+
+@media (max-width: 420px) {
+  .quizzz-join main { padding: 16px; }
+  .quizzz-join .card { padding: 20px; }
+}
