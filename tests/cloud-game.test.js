@@ -148,7 +148,11 @@ test('móvil recibe formas y puesto sin consultar clasificación antes de mostra
   assert.match(js,/currentQuestionKey.endsWith\(':reveal'\)/);
   assert.match(js,/if \(phase === 'finished'\)/);
   assert.match(html,/id="guest-final"/);
-  for(const name of ['c0','c1','c2','c3'])assert.match(html,new RegExp('\\.'+name));
+  assert.match(html, /href="\/cloud-brand\/identity\.css"/);
+  const css = fs.readFileSync(path.join(__dirname, '../cloud/brand/identity.css'), 'utf8');
+  for (const [index, color] of ['ff4d6d', '2f80ed', 'f2c94c', '27ae60'].entries()) {
+    assert.match(css, new RegExp(`\\.c${index} \\{ --quizzz-answer: #${color}; \\}`));
+  }
 });
 test('presentador usa token transmitido por origen verificado sin incluirlo en URL',()=>{
   const admin=fs.readFileSync(path.join(__dirname,'../cloud/admin.js'),'utf8');
