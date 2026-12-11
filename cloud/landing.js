@@ -1,6 +1,7 @@
 'use strict';
 
-// Página de diagnóstico del despliegue: no da acceso a las funciones privadas.
+
+// La portada de Preview enlaza al panel, que requiere iniciar sesión.
 // Se sirve desde Express (no desde public/) para que el CDN de Vercel no la adelante.
 const HTML = `<!doctype html>
 <html lang="es">
@@ -27,13 +28,23 @@ const HTML = `<!doctype html>
   <div class="brand">QUIZ FORMACIONES</div>
   <div class="stage">Versión cloud en preparación</div>
   <h1>El servidor responde. La aplicación aún no está publicada.</h1>
-  <p>Esta dirección sirve para verificar el despliegue de prueba en Vercel. Los cuestionarios, el editor y las partidas están deshabilitados mientras completamos la migración y la seguridad.</p>
+  <p>Esta dirección sirve para comprobar el despliegue de la aplicación.</p>
   <div class="detail">
     <p>Comprobación técnica: <a href="/api/health"><code>/api/health</code></a></p>
     <p>La versión de escritorio continúa disponible por separado.</p>
   </div>
 </main></body>
 </html>`;
+
+
+const PREVIEW_HTML = HTML
+  .replace('<title>Quiz Formaciones · Preparación de la nube</title>', '<title>Quizzz! · Vista previa</title>')
+  .replace('<div class="brand">QUIZ FORMACIONES</div>', '<div class="brand">Quizzz!</div>')
+  .replace('Versión cloud en preparación', 'Vista previa')
+  .replace('<h1>El servidor responde. La aplicación aún no está publicada.</h1>', '<h1>Prepara una partida en Quizzz!</h1>')
+  .replace('<p>Esta dirección sirve para comprobar el despliegue de la aplicación.</p>',
+    '<p><a href="/cloud-admin">Abrir el panel del anfitrión</a></p>' +
+    '<p>Para jugar, escanea el QR o abre el enlace que te envíe el anfitrión.</p>');
 
 function cloudLanding(_req, res) {
   res.set({
@@ -44,7 +55,8 @@ function cloudLanding(_req, res) {
     'X-Frame-Options': 'DENY',
     'X-Robots-Tag': 'noindex, nofollow',
   });
-  res.status(200).type('html').send(HTML);
+  res.status(200).type('html').send(process.env.VERCEL_ENV === 'preview' ? PREVIEW_HTML : HTML);
 }
+
 
 module.exports = { cloudLanding };
